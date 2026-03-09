@@ -1,0 +1,797 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    margin: 0;
+    font-family:
+        -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+        "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+        sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+    font-family:
+        source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+@layer base {
+    :root {
+        --background: 0 0% 100%;
+        --foreground: 0 0% 3.9%;
+        --card: 0 0% 100%;
+        --card-foreground: 0 0% 3.9%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 0 0% 3.9%;
+        --primary: 0 0% 9%;
+        --primary-foreground: 0 0% 98%;
+        --secondary: 0 0% 96.1%;
+        --secondary-foreground: 0 0% 9%;
+        --muted: 0 0% 96.1%;
+        --muted-foreground: 0 0% 45.1%;
+        --accent: 0 0% 96.1%;
+        --accent-foreground: 0 0% 9%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 0 0% 89.8%;
+        --input: 0 0% 89.8%;
+        --ring: 0 0% 3.9%;
+        --chart-1: 12 76% 61%;
+        --chart-2: 173 58% 39%;
+        --chart-3: 197 37% 24%;
+        --chart-4: 43 74% 66%;
+        --chart-5: 27 87% 67%;
+        --radius: 0.5rem;
+    }
+    .dark {
+        --background: 0 0% 3.9%;
+        --foreground: 0 0% 98%;
+        --card: 0 0% 3.9%;
+        --card-foreground: 0 0% 98%;
+        --popover: 0 0% 3.9%;
+        --popover-foreground: 0 0% 98%;
+        --primary: 0 0% 98%;
+        --primary-foreground: 0 0% 9%;
+        --secondary: 0 0% 14.9%;
+        --secondary-foreground: 0 0% 98%;
+        --muted: 0 0% 14.9%;
+        --muted-foreground: 0 0% 63.9%;
+        --accent: 0 0% 14.9%;
+        --accent-foreground: 0 0% 98%;
+        --destructive: 0 62.8% 30.6%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 0 0% 14.9%;
+        --input: 0 0% 14.9%;
+        --ring: 0 0% 83.1%;
+        --chart-1: 220 70% 50%;
+        --chart-2: 160 60% 45%;
+        --chart-3: 30 80% 55%;
+        --chart-4: 280 65% 60%;
+        --chart-5: 340 75% 55%;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+@layer base {
+    [data-debug-wrapper="true"] {
+        display: contents !important;
+    }
+
+    [data-debug-wrapper="true"] > * {
+        margin-left: inherit;
+        margin-right: inherit;
+        margin-top: inherit;
+        margin-bottom: inherit;
+        padding-left: inherit;
+        padding-right: inherit;
+        padding-top: inherit;
+        padding-bottom: inherit;
+        column-gap: inherit;
+        row-gap: inherit;
+        gap: inherit;
+        border-left-width: inherit;
+        border-right-width: inherit;
+        border-top-width: inherit;
+        border-bottom-width: inherit;
+        border-left-style: inherit;
+        border-right-style: inherit;
+        border-top-style: inherit;
+        border-bottom-style: inherit;
+        border-left-color: inherit;
+        border-right-color: inherit;
+        border-top-color: inherit;
+        border-bottom-color: inherit;
+    }
+}
+
+/* =============================================================================
+   PRINT STYLES - SOLUTION RADICALE POUR IMPRESSION PLEINE LARGEUR
+   ============================================================================= */
+
+@media print {
+    /* -------------------------------------------------------------------------
+       0. CACHER LA NAVIGATION ET ÉLÉMENTS NON NÉCESSAIRES
+       ------------------------------------------------------------------------- */
+    
+    /* Navbar globale - TOUJOURS cachée à l'impression */
+    nav.bg-white.shadow-md,
+    nav.sticky,
+    nav[class*="shadow-md"],
+    .bg-white.shadow-md.sticky {
+        display: none !important;
+        visibility: hidden !important;
+    }
+    
+    /* Footer global - caché à l'impression */
+    footer {
+        display: none !important;
+    }
+    
+    /* -------------------------------------------------------------------------
+       1. RÉINITIALISATION TOTALE - Forcer tous les conteneurs à 100%
+       ------------------------------------------------------------------------- */
+    
+    /* RESET BODY */
+    body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+        width: 100% !important;
+        max-width: none !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        font-size: 11pt !important;
+    }
+    
+    /* RESET TOUS LES CONTENEURS - sélecteur universel pour max-width */
+    [class*="max-w-"],
+    .max-w-7xl,
+    .max-w-6xl,
+    .max-w-5xl,
+    .max-w-4xl,
+    .max-w-3xl,
+    .max-w-2xl,
+    .max-w-xl,
+    .max-w-lg,
+    .max-w-md,
+    .max-w-sm {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    
+    /* FORCER FLEX CONTAINERS À PLEINE LARGEUR */
+    [class*="flex"] {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    
+    /* RESET PADDING ET MARGIN SUR CONTENEURS PRINCIPAUX */
+    [class*="px-4"],
+    [class*="px-6"],
+    [class*="px-8"],
+    [class*="py-8"],
+    [class*="sm:px-"],
+    [class*="lg:px-"] {
+        padding: 0 !important;
+    }
+    
+    /* -------------------------------------------------------------------------
+       2. MASQUER ÉLÉMENTS NON-IMPRIMABLES
+       ------------------------------------------------------------------------- */
+    
+    /* Header admin (fond marron) */
+    .bg-amber-900,
+    [class*="bg-amber-900"] {
+        display: none !important;
+    }
+    
+    /* Sidebar navigation */
+    .w-64,
+    [class*="w-64"],
+    nav.bg-white.rounded-lg.shadow,
+    .flex-shrink-0 {
+        display: none !important;
+    }
+    
+    /* Boutons et contrôles */
+    button,
+    input,
+    select,
+    .print\:hidden {
+        display: none !important;
+    }
+    
+    /* Cartes résumé statistiques */
+    .grid.grid-cols-1.md\:grid-cols-3 {
+        display: none !important;
+    }
+    
+    /* Gap dans le layout flex */
+    .gap-8,
+    [class*="gap-8"],
+    .gap-4,
+    [class*="gap-4"] {
+        gap: 0 !important;
+    }
+    
+    /* -------------------------------------------------------------------------
+       3. FORCER CONTENU PRINCIPAL PLEINE LARGEUR
+       ------------------------------------------------------------------------- */
+    
+    /* Conteneur flex-1 doit prendre 100% */
+    .flex-1 {
+        flex: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    
+    /* Le div principal avec flex layout */
+    .flex.gap-8 {
+        display: block !important;
+        width: 100% !important;
+    }
+    
+    /* -------------------------------------------------------------------------
+       4. AFFICHER ÉLÉMENTS UNIQUEMENT POUR IMPRESSION
+       ------------------------------------------------------------------------- */
+    
+    .hidden.print\:block,
+    .print\:block {
+        display: block !important;
+    }
+    
+    /* -------------------------------------------------------------------------
+       5. RAPPORT DE STATISTIQUES - STYLE PROFESSIONNEL
+       ------------------------------------------------------------------------- */
+    
+    /* Conteneur principal du rapport */
+    #statistics-report {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        border: none !important;
+        background: white !important;
+    }
+    
+    /* Contenu du rapport */
+    #statistics-report > div {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 5mm !important;
+    }
+    
+    /* -------------------------------------------------------------------------
+       6. BLOCS CLIENT - STYLE TABLEAU (FORMAT PAR DÉFAUT)
+       ------------------------------------------------------------------------- */
+    
+    .customer-block {
+        width: 100% !important;
+        max-width: 100% !important;
+        page-break-inside: avoid !important;
+        margin-bottom: 6mm !important;
+        border: 1.5pt solid #b45309 !important;
+        border-radius: 3pt !important;
+        overflow: hidden !important;
+        background: white !important;
+    }
+    
+    /* En-tête client avec style ambré */
+    .customer-header {
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%) !important;
+        padding: 3mm 4mm !important;
+        border-bottom: 1.5pt solid #b45309 !important;
+    }
+    
+    .customer-name {
+        font-size: 13pt !important;
+        font-weight: 700 !important;
+        color: #78350f !important;
+    }
+    
+    /* Numéro de commande */
+    .customer-header .font-mono {
+        font-size: 10pt !important;
+        color: #b45309 !important;
+    }
+    
+    /* -------------------------------------------------------------------------
+       7. TABLEAU D'ARTICLES
+       ------------------------------------------------------------------------- */
+    
+    .items-table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 10pt !important;
+    }
+    
+    .items-table thead tr {
+        background: #f3f4f6 !important;
+    }
+    
+    .items-table th {
+        background: #f3f4f6 !important;
+        border: 0.5pt solid #d1d5db !important;
+        padding: 2mm 3mm !important;
+        text-align: left !important;
+        font-weight: 600 !important;
+        font-size: 9pt !important;
+        color: #374151 !important;
+    }
+    
+    .items-table td {
+        border: 0.5pt solid #e5e7eb !important;
+        padding: 2mm 3mm !important;
+        font-size: 10pt !important;
+    }
+    
+    .items-table tbody tr:nth-child(even) {
+        background: #fafafa !important;
+    }
+    
+    /* Total */
+    .items-table tfoot tr,
+    .items-table .total-row {
+        background: #fef3c7 !important;
+        border-top: 1.5pt solid #b45309 !important;
+    }
+    
+    .items-table tfoot td {
+        font-weight: 700 !important;
+        font-size: 11pt !important;
+        padding: 3mm !important;
+    }
+    
+    /* Montant total en couleur ambre */
+    .items-table tfoot td:last-child,
+    .text-amber-700 {
+        color: #b45309 !important;
+        font-size: 12pt !important;
+    }
+    
+    /* -------------------------------------------------------------------------
+       8. EN-TÊTE ET PIED D'IMPRESSION
+       ------------------------------------------------------------------------- */
+    
+    .print-header {
+        text-align: center !important;
+        padding: 4mm 0 5mm 0 !important;
+        margin-bottom: 5mm !important;
+        border-bottom: 2pt solid #1f2937 !important;
+    }
+    
+    .print-header h1 {
+        font-size: 20pt !important;
+        font-weight: 700 !important;
+        margin: 0 !important;
+        color: #1f2937 !important;
+    }
+    
+    .print-header p {
+        font-size: 10pt !important;
+        color: #6b7280 !important;
+        margin: 2mm 0 0 0 !important;
+    }
+    
+    /* =========================================================================
+       ULTRA PROFESSIONAL PRINT HEADER - EBB-SHOP
+       ========================================================================= */
+    
+    .print-header-professional {
+        margin-bottom: 8mm !important;
+        page-break-inside: avoid !important;
+    }
+    
+    .print-header-topbar {
+        height: 4mm !important;
+        background: linear-gradient(90deg, #78350f 0%, #b45309 50%, #d97706 100%) !important;
+        border-radius: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .print-header-content {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 5mm 4mm !important;
+        background: linear-gradient(180deg, #fef3c7 0%, #ffffff 100%) !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .print-header-brand {
+        display: flex !important;
+        align-items: center !important;
+    }
+    
+    .print-logo-container {
+        display: flex !important;
+        align-items: center !important;
+        gap: 4mm !important;
+    }
+    
+    .print-logo-icon {
+        width: 14mm !important;
+        height: 14mm !important;
+        background: linear-gradient(135deg, #b45309 0%, #78350f 100%) !important;
+        border-radius: 3mm !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.15) !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .print-horse-icon {
+        width: 9mm !important;
+        height: 9mm !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .print-brand-text {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 1mm !important;
+    }
+    
+    .print-brand-name {
+        font-size: 18pt !important;
+        font-weight: 800 !important;
+        color: #78350f !important;
+        letter-spacing: 1.5pt !important;
+        line-height: 1 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .print-brand-tagline {
+        font-size: 8pt !important;
+        color: #92400e !important;
+        font-weight: 500 !important;
+        letter-spacing: 0.5pt !important;
+        text-transform: uppercase !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .print-header-info {
+        text-align: right !important;
+        padding-right: 2mm !important;
+    }
+    
+    .print-doc-type {
+        font-size: 11pt !important;
+        font-weight: 700 !important;
+        color: #1f2937 !important;
+        letter-spacing: 1pt !important;
+        text-transform: uppercase !important;
+        border-bottom: 0.5pt solid #d97706 !important;
+        padding-bottom: 1.5mm !important;
+        margin-bottom: 1.5mm !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .print-doc-period {
+        font-size: 10pt !important;
+        color: #b45309 !important;
+        font-weight: 600 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .print-header-bottom {
+        position: relative !important;
+        padding-top: 3mm !important;
+    }
+    
+    .print-header-line {
+        height: 0.8mm !important;
+        background: linear-gradient(90deg, #78350f 0%, #b45309 30%, #d97706 50%, #b45309 70%, #78350f 100%) !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .print-header-date {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 2mm !important;
+        margin-top: 2.5mm !important;
+        font-size: 8pt !important;
+        color: #6b7280 !important;
+    }
+    
+    .print-header-date strong {
+        color: #374151 !important;
+        font-weight: 600 !important;
+    }
+    
+    /* Logo image style */
+    .print-logo-image {
+        width: 14mm !important;
+        height: 14mm !important;
+        object-fit: contain !important;
+        border-radius: 3mm !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    /* =========================================================================
+       ULTRA PROFESSIONAL PRINT FOOTER - EBB-SHOP
+       ========================================================================= */
+    
+    .print-footer-professional {
+        margin-top: 10mm !important;
+        page-break-inside: avoid !important;
+    }
+    
+    .print-footer-line {
+        height: 0.8mm !important;
+        background: linear-gradient(90deg, #78350f 0%, #b45309 30%, #d97706 50%, #b45309 70%, #78350f 100%) !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .print-footer-title {
+        text-align: center !important;
+        padding: 4mm 0 3mm 0 !important;
+    }
+    
+    .print-footer-title span {
+        font-size: 10pt !important;
+        font-weight: 700 !important;
+        color: #78350f !important;
+        letter-spacing: 2pt !important;
+        text-transform: uppercase !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .print-footer-stats {
+        display: flex !important;
+        justify-content: center !important;
+        gap: 6mm !important;
+        padding: 0 4mm !important;
+    }
+    
+    .print-stat-card {
+        flex: 1 !important;
+        max-width: 55mm !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 3mm !important;
+        padding: 4mm !important;
+        background: #f9fafb !important;
+        border: 0.3mm solid #e5e7eb !important;
+        border-radius: 2mm !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .print-stat-card-highlight {
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%) !important;
+        border: 0.5mm solid #d97706 !important;
+    }
+    
+    .print-stat-icon {
+        width: 10mm !important;
+        height: 10mm !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border-radius: 2mm !important;
+        flex-shrink: 0 !important;
+    }
+    
+    .print-stat-icon svg {
+        width: 6mm !important;
+        height: 6mm !important;
+    }
+    
+    .print-stat-icon-orders {
+        background: #dbeafe !important;
+        color: #2563eb !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .print-stat-icon-revenue {
+        background: #d1fae5 !important;
+        color: #059669 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .print-stat-icon-average {
+        background: #fef3c7 !important;
+        color: #b45309 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .print-stat-content {
+        flex: 1 !important;
+    }
+    
+    .print-stat-label {
+        font-size: 7pt !important;
+        color: #6b7280 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.5pt !important;
+        font-weight: 600 !important;
+        margin: 0 !important;
+    }
+    
+    .print-stat-value {
+        font-size: 14pt !important;
+        font-weight: 800 !important;
+        color: #1f2937 !important;
+        margin: 1mm 0 0 0 !important;
+        line-height: 1 !important;
+    }
+    
+    .print-stat-value-green {
+        color: #059669 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .print-stat-value-amber {
+        color: #b45309 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .print-footer-bottom {
+        margin-top: 5mm !important;
+        text-align: center !important;
+    }
+    
+    .print-footer-brand {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 2mm !important;
+        padding: 3mm 0 !important;
+    }
+    
+    .print-footer-logo {
+        font-size: 10pt !important;
+        font-weight: 800 !important;
+        color: #78350f !important;
+        letter-spacing: 1pt !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .print-footer-separator {
+        color: #d97706 !important;
+        font-size: 8pt !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .print-footer-tagline {
+        font-size: 8pt !important;
+        color: #92400e !important;
+        font-weight: 500 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.5pt !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .print-footer-gradient {
+        height: 4mm !important;
+        background: linear-gradient(90deg, #78350f 0%, #b45309 50%, #d97706 100%) !important;
+        border-radius: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .print-summary {
+        margin-top: 8mm !important;
+        padding-top: 5mm !important;
+        border-top: 2pt solid #1f2937 !important;
+    }
+    
+    .print-summary .grid {
+        display: flex !important;
+        justify-content: space-around !important;
+        gap: 4mm !important;
+    }
+    
+    /* -------------------------------------------------------------------------
+       9. CONFIGURATION DE PAGE A4
+       ------------------------------------------------------------------------- */
+    
+    @page {
+        size: A4 portrait;
+        margin: 10mm 12mm;
+    }
+    
+    @page :first {
+        margin-top: 12mm;
+    }
+    
+    /* Forcer impression des couleurs */
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+    }
+    
+    /* -------------------------------------------------------------------------
+       10. CIBLAGE SPÉCIFIQUE PAR ID - AdminPage.jsx
+       ------------------------------------------------------------------------- */
+    
+    /* Conteneur racine */
+    #admin-page-root {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+        min-height: auto !important;
+    }
+    
+    /* Header admin masqué */
+    #admin-header {
+        display: none !important;
+    }
+    
+    /* Conteneur principal pleine largeur */
+    #admin-main-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 5mm !important;
+    }
+    
+    /* Layout sans flex, pleine largeur */
+    #admin-layout {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    
+    /* Sidebar masquée */
+    #admin-sidebar {
+        display: none !important;
+    }
+    
+    /* Contenu principal pleine largeur */
+    #admin-content {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    
+    /* Filtres et contrôles de statistiques masqués */
+    .bg-white.rounded-lg.shadow.p-4.mb-6.print\:hidden {
+        display: none !important;
+    }
+}
